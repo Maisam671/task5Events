@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GetAlphaBit - Interactive Page</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="cyber-page">
+
+  <section class="interactive-section">
+    <div class="boxes-row">
+
+      <!-- Box 1: Live Text Tracker -->
+      <div class="live-card equal-box">
+        <h2>Live Text Tracker</h2>
+
+        <input
+          type="text"
+          id="liveInput"
+          class="cyber-input"
+          placeholder="Start typing something..."
+          autocomplete="off"
+        />
+
+        <div class="preview-box">
+          <span class="label">Live Preview:</span>
+          <p id="liveText" class="empty">Nothing typed yet...</p>
+        </div>
+
+        <div class="char-counter">
+          Characters: <span id="charCount">0</span>
+        </div>
+      </div>
+
+      <!-- Box 2: Starts with "Hover here", reveals logo on hover -->
+      <div id="magicBox" class="magic-box equal-box">
+        <p class="hover-prompt">Hover here</p>
+      </div>
+
+      <!-- Box 3: Keyboard Events -->
+      <div id="keyBox" class="key-card equal-box">
+        <h2>Keyboard Events</h2>
+        <p class="key-instruction">Press any key on your keyboard:</p>
+        <div id="keyDisplay">None</div>
+        <p id="keyCodeDisplay" class="key-code">Code: —</p>
+      </div>
+
+    </div>
+
+    <a href="index.html" class="back-btn">← Back to Home</a>
+  </section>
+
+  <script src="newpage.js"></script>
+</body>
+</html>

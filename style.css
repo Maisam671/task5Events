@@ -1,0 +1,850 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; color: #fff; }
+
+section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  text-align: center;
+  background-size: cover;
+  background-position: center;
+}
+
+/* ---------- PART 1 ---------- */
+/* To use photos instead: change the two gradients below to url("day.jpg") and url("night.jpg") */
+#part1 { position: relative; background-image: linear-gradient(#4facfe, #e0f7ff); }
+/* The night background sits on top and fades in/out smoothly */
+#part1::before {
+  content: "";
+  position: absolute; inset: 0;
+  background-image: linear-gradient(#0b1026, #2b3a67);
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+#part1.night::before { opacity: 1; }
+#part1 > * { position: relative; z-index: 1; }
+
+/* Toggle switch (Uiverse.io by juanpabl0svn).
+   Everything is in em, so changing font-size below resizes the whole switch. */
+.switch {
+  font-size: 30px;            /* <-- change this to make it bigger or smaller */
+  position: relative;
+  display: inline-block;
+  width: 3.5em;
+  height: 2em;
+  cursor: pointer;
+}
+
+.switch input { opacity: 0; width: 0; height: 0; }
+
+.slider {
+  --background: #20262c;
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: var(--background);
+  transition: 0.5s;
+  border-radius: 30px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 1.4em;
+  width: 1.4em;
+  border-radius: 50%;
+  left: 10%;
+  bottom: 15%;
+  box-shadow: inset 0.47em -0.24em 0 0 #ececd9, -0.24em 0.06em 0.24em 0 #dadada;
+  background: var(--background);
+  transition: 0.5s;
+}
+
+/* Stars (night) */
+.decoration {
+  position: absolute;
+  height: 0.12em;
+  width: 0.12em;
+  border-radius: 50%;
+  right: 20%;
+  top: 15%;
+  background: #e5f041e6;
+  transition: all 0.5s;
+  box-shadow: -0.41em 0.59em 0 #e5f041e6, 0.47em 0.88em 0 #e5f041e6,
+    -1em 0.06em 0 #e5f041e6, -1.18em 0.59em 0 #e5f041e6,
+    -0.41em 1.35em 0 #e5f041e6, -0.88em 1.47em 0 #e5f041e6;
+}
+
+/* Clouds (day) */
+input:checked ~ .decoration {
+  transform: translateX(-1.18em);
+  width: 0.59em;
+  height: 0.59em;
+  background: white;
+  box-shadow: -0.71em 0 0 white, -0.35em 0 0 0.09em white,
+    0.29em 0.88em 0 0.06em white, 0.06em 1em 0 white, 0.59em 1em 0 white;
+}
+
+input:checked + .slider { background-color: #5494de; }
+
+input:checked + .slider:before {
+  transform: translateX(100%);
+  box-shadow: inset 0.88em -0.24em 0 0.88em #efdf2b, 0 0 0.59em 0 #efdf2b;
+}
+
+/* ---------- PART 2 ---------- */
+/* To use a photo: background-image: url("part2.jpg"); */
+#part2 { background-image: linear-gradient(135deg, #667eea, #764ba2); }
+
+button, .pageBtn {
+  padding: 14px 32px; font-size: 18px; border: none; border-radius: 30px;
+  background: #fff; color: #333; cursor: pointer; text-decoration: none;
+  transition: transform .2s, box-shadow .2s;
+}
+button:hover, .pageBtn:hover { transform: scale(1.08); box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+
+.hidden { display: none; }
+
+#welcomeBox { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+#welcomeBox.show { animation: popIn 1s cubic-bezier(.2, 1.4, .4, 1) both; }
+#welcomeBox.show .logo { animation: spin 1.2s ease-out; }
+#welcomeBox h2 { font-size: 42px; text-shadow: 0 3px 12px rgba(0,0,0,.4); }
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(60px) scale(.3); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes spin { from { transform: rotate(-360deg); } to { transform: rotate(0); } }
+
+/* ---------- PART 3 ---------- */
+#part3 { background-image: linear-gradient(135deg, #11998e, #38ef7d); }
+#part3 h2 { font-size: 48px; }
+
+/* ---------- Footer ---------- */
+footer { padding: 30px; text-align: center; background: #111; }
+/* Utility class to completely hide the box initially */
+.hidden {
+  display: none !important;
+}
+
+/* PART 2 Container */
+#part2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* Stylish Cyber Button */
+.cyber-btn {
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #e0f2fe;
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  border: 1px solid #38bdf8;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(14, 165, 233, 0.45);
+  transition: all 0.3s ease;
+}
+
+.cyber-btn:hover {
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.8);
+  transform: translateY(-2px);
+}
+
+/* Welcome Card matching the GetAlphaBit Logo Background */
+#welcomeBox {
+  position: relative;
+  overflow: hidden;
+  margin-top: 25px;
+  padding: 40px 35px;
+  width: 100%;
+  max-width: 440px;
+  border-radius: 20px;
+  text-align: center;
+  color: #ffffff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  /* Deep blue radial gradient like the image */
+  background: radial-gradient(circle at 50% 45%, #0c4a82 0%, #06234a 55%, #031126 100%);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  box-shadow: 
+    0 15px 35px rgba(2, 12, 27, 0.7),
+    0 0 30px rgba(14, 165, 233, 0.35),
+    inset 0 0 25px rgba(56, 189, 248, 0.15);
+}
+
+/* Subtle digital grid / network lines in the background */
+.bg-network {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 95%);
+  -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 95%);
+  pointer-events: none;
+}
+
+/* Glowing bokeh orbs matching the particles in the logo background */
+.bg-bokeh {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 75%, rgba(56, 189, 248, 0.35) 0px, transparent 22px),
+    radial-gradient(circle at 80% 70%, rgba(14, 165, 233, 0.4) 0px, transparent 28px),
+    radial-gradient(circle at 15% 25%, rgba(125, 211, 252, 0.25) 0px, transparent 14px),
+    radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.3) 0px, transparent 18px),
+    radial-gradient(circle at 50% 85%, rgba(2, 132, 199, 0.45) 0px, transparent 45px);
+  pointer-events: none;
+  animation: pulseBokeh 4s ease-in-out infinite alternate;
+}
+
+/* Content layer sits above background effects */
+.welcome-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Logo styling */
+.logo {
+  display: block;
+  margin: 0 auto 10px;
+  animation: floatLogo 3s ease-in-out infinite;
+}
+
+/* If using an <img> instead of SVG */
+.logo-img {
+  width: 140px;
+  height: auto;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+}
+
+.brand-name {
+  margin: 0 0 12px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #e0f2fe;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+}
+
+#welcomeBox h2 {
+  margin: 8px 0;
+  font-size: 1.35rem;
+  color: #7dd3fc;
+}
+
+#welcomeBox p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #bae6fd;
+  opacity: 0.9;
+}
+
+/* Reveal Animation */
+#welcomeBox.show {
+  display: block;
+  animation: cyberReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cyberReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes floatLogo {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes pulseBokeh {
+  0% { opacity: 0.7; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.04); }
+}
+/* Hide the box completely until button click */
+.hidden {
+  display: none !important;
+}
+
+/* توسيع السكشن الثاني ليكون أرحب وأوضح */
+#part2.section-cyber-bg {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 520px;
+  width: 100%;
+  padding: 80px 30px;
+  color: #ffffff;
+  background-color: #04162e;
+  background-image:
+    radial-gradient(circle at 18% 78%, rgba(56, 189, 248, 0.35) 0px, transparent 26px),
+    radial-gradient(circle at 82% 72%, rgba(14, 165, 233, 0.4) 0px, transparent 34px),
+    radial-gradient(circle at 12% 28%, rgba(125, 211, 252, 0.25) 0px, transparent 16px),
+    radial-gradient(circle at 88% 24%, rgba(56, 189, 248, 0.3) 0px, transparent 22px),
+    radial-gradient(circle at 35% 88%, rgba(125, 211, 252, 0.22) 0px, transparent 12px),
+    radial-gradient(circle at 68% 85%, rgba(56, 189, 248, 0.28) 0px, transparent 18px),
+    radial-gradient(circle at 50% 45%, #0c4d86 0%, #06254d 55%, #031226 100%);
+  border-top: 1px solid rgba(56, 189, 248, 0.25);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+  box-shadow: inset 0 0 70px rgba(2, 132, 199, 0.25);
+}
+
+/* توسيع صندوق الرسالة داخل السكشن الثاني */
+#part2 #welcomeBox {
+  max-width: 540px;
+  padding: 36px 42px;
+}
+
+/* تنسيق السكشن الثالث (Counter) ليلبق مع الهوية */
+#part3.section-counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 55px 25px;
+  background: linear-gradient(180deg, #041730 0%, #072852 100%);
+  color: #e0f2fe;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+}
+
+.counter-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 32px 28px;
+  text-align: center;
+  border-radius: 18px;
+  background: rgba(6, 33, 68, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.4),
+    0 0 22px rgba(14, 165, 233, 0.28);
+}
+
+.counter-card h2 {
+  margin: 0 0 20px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #e0f2fe;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
+}
+
+#count {
+  display: inline-block;
+  min-width: 42px;
+  color: #38bdf8;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+#count.bump {
+  transform: scale(1.28);
+  color: #7dd3fc;
+}
+
+.counter-btn {
+  padding: 11px 26px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #e0f2fe;
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  border: 1px solid #38bdf8;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(14, 165, 233, 0.45);
+  transition: all 0.25s ease;
+}
+
+.counter-btn:hover {
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.8);
+  transform: translateY(-2px);
+}
+
+.counter-btn:active {
+  transform: scale(0.97);
+}
+
+/* Full page background for newpage.html */
+body.cyber-page {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #e0f2fe;
+  background-color: #04162e;
+  background-image:
+    radial-gradient(circle at 20% 75%, rgba(56, 189, 248, 0.3) 0px, transparent 30px),
+    radial-gradient(circle at 80% 25%, rgba(14, 165, 233, 0.35) 0px, transparent 35px),
+    radial-gradient(circle at 50% 45%, #0c4d86 0%, #06254d 55%, #031226 100%);
+}
+
+.live-section {
+  width: 100%;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.live-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 36px 32px;
+  border-radius: 20px;
+  text-align: center;
+  background: rgba(6, 33, 68, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.5),
+    0 0 28px rgba(14, 165, 233, 0.3);
+}
+
+.live-card h2 {
+  margin: 0 0 22px;
+  color: #e0f2fe;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+}
+
+/* Glowing input box */
+.cyber-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 18px;
+  font-size: 1rem;
+  color: #ffffff;
+  background: rgba(3, 18, 38, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.cyber-input::placeholder {
+  color: #7dd3fc;
+  opacity: 0.6;
+}
+
+.cyber-input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
+}
+
+/* Live preview display box */
+.preview-box {
+  margin-top: 22px;
+  padding: 16px 18px;
+  min-height: 60px;
+  border-radius: 12px;
+  background: rgba(4, 22, 46, 0.65);
+  border: 1px dashed rgba(56, 189, 248, 0.35);
+  text-align: left;
+  word-wrap: break-word;
+}
+
+.preview-box .label {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #38bdf8;
+  margin-bottom: 6px;
+}
+
+#liveText {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #f0f9ff;
+}
+
+#liveText.empty {
+  color: #7dd3fc;
+  opacity: 0.55;
+  font-style: italic;
+}
+
+/* Character counter badge */
+.char-counter {
+  margin-top: 18px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #bae6fd;
+}
+
+#charCount {
+  color: #38bdf8;
+  font-size: 1.25rem;
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+}
+
+/* Back link styled as button */
+.back-btn {
+  display: inline-block;
+  margin-top: 26px;
+  padding: 10px 22px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #e0f2fe;
+  text-decoration: none;
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  border: 1px solid #38bdf8;
+  border-radius: 30px;
+  transition: all 0.25s ease;
+}
+
+.back-btn:hover {
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.75);
+  transform: translateY(-2px);
+}
+.interactive-section {
+  display: flex;
+  justify-content: center;
+  padding: 50px 20px;
+}
+
+/* Default box style */
+.magic-box {
+  width: 100%;
+  max-width: 420px;
+  padding: 36px 28px;
+  text-align: center;
+  border-radius: 18px;
+  cursor: pointer;
+  user-select: none;
+  color: #e0f2fe;
+  background: rgba(6, 33, 68, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), 0 0 20px rgba(14, 165, 233, 0.25);
+  transition: all 0.3s ease;
+}
+
+.magic-box h3 {
+  margin: 0 0 10px;
+  font-size: 1.4rem;
+  color: #38bdf8;
+}
+
+.magic-box p {
+  margin: 0;
+  font-size: 1rem;
+  color: #bae6fd;
+}
+
+/* Style applied when the box is clicked */
+.magic-box.clicked {
+  background: linear-gradient(135deg, #0284c7, #1e3a8a);
+  border: 2px solid #7dd3fc;
+  transform: scale(1.04);
+  box-shadow: 0 0 32px rgba(56, 189, 248, 0.85);
+}
+
+.magic-box.clicked h3 {
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+}
+
+/* Full page background for newpage.html */
+body.cyber-page {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #e0f2fe;
+  background-color: #04162e;
+  background-image:
+    radial-gradient(circle at 20% 75%, rgba(56, 189, 248, 0.3) 0px, transparent 30px),
+    radial-gradient(circle at 80% 25%, rgba(14, 165, 233, 0.35) 0px, transparent 35px),
+    radial-gradient(circle at 50% 45%, #0c4d86 0%, #06254d 55%, #031226 100%);
+}
+
+.interactive-section {
+  width: 100%;
+  max-width: 1040px;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Equal-sized side-by-side container */
+.boxes-row {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  justify-content: center;
+  align-items: stretch;
+}
+
+/* Shared dimensions so both boxes match in size */
+.equal-box {
+  flex: 1 1 380px;
+  width: 100%;
+  max-width: 460px;
+  min-height: 360px;
+  box-sizing: border-box;
+  padding: 36px 32px;
+  border-radius: 20px;
+  background: rgba(6, 33, 68, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.5),
+    0 0 28px rgba(14, 165, 233, 0.3);
+}
+
+/* Left Box: Live Text Tracker */
+.live-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.live-card h2 {
+  margin: 0 0 22px;
+  color: #e0f2fe;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+}
+
+.cyber-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 18px;
+  font-size: 1rem;
+  color: #ffffff;
+  background: rgba(3, 18, 38, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.cyber-input::placeholder {
+  color: #7dd3fc;
+  opacity: 0.6;
+}
+
+.cyber-input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
+}
+
+.preview-box {
+  margin-top: 20px;
+  padding: 14px 16px;
+  min-height: 56px;
+  border-radius: 12px;
+  background: rgba(4, 22, 46, 0.65);
+  border: 1px dashed rgba(56, 189, 248, 0.35);
+  text-align: left;
+  word-wrap: break-word;
+}
+
+.preview-box .label {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #38bdf8;
+  margin-bottom: 6px;
+}
+
+#liveText {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #f0f9ff;
+}
+
+#liveText.empty {
+  color: #7dd3fc;
+  opacity: 0.55;
+  font-style: italic;
+}
+
+.char-counter {
+  margin-top: 16px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #bae6fd;
+}
+
+#charCount {
+  color: #38bdf8;
+  font-size: 1.25rem;
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+}
+
+/* Right Box: Starts with "Hover here", reveals logo on hover */
+.magic-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.3s ease;
+}
+
+.hover-prompt {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #7dd3fc;
+  opacity: 0.85;
+}
+
+.hover-logo {
+  max-width: 210px;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.65);
+  animation: logoFadeIn 0.3s ease forwards;
+}
+
+/* Style toggled when clicked */
+.magic-box.clicked {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.88), rgba(30, 58, 138, 0.88));
+  border: 2px solid #7dd3fc;
+  box-shadow: 0 0 32px rgba(56, 189, 248, 0.85);
+}
+
+@keyframes logoFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.back-btn {
+  display: inline-block;
+  margin-top: 32px;
+  padding: 10px 24px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #e0f2fe;
+  text-decoration: none;
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  border: 1px solid #38bdf8;
+  border-radius: 30px;
+  transition: all 0.25s ease;
+}
+
+.back-btn:hover {
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.75);
+  transform: translateY(-2px);
+}
+/* Equal-sized 3-column grid on desktop, responsive on smaller screens */
+.boxes-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+@media (max-width: 960px) {
+  .boxes-row {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+  }
+}
+
+/* Shared dimensions so all boxes match in size */
+.equal-box {
+  width: 100%;
+  min-height: 360px;
+  box-sizing: border-box;
+  padding: 32px 28px;
+  border-radius: 20px;
+  background: rgba(6, 33, 68, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.5),
+    0 0 28px rgba(14, 165, 233, 0.3);
+}
+
+/* Box 3: Keyboard Events Card */
+.key-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.key-card h2 {
+  margin: 0 0 12px;
+  color: #e0f2fe;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+}
+
+.key-instruction {
+  margin: 0 0 20px;
+  font-size: 0.98rem;
+  color: #bae6fd;
+}
+
+#keyDisplay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 90px;
+  min-height: 64px;
+  padding: 10px 22px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #38bdf8;
+  background: rgba(3, 18, 38, 0.9);
+  border: 1px solid #38bdf8;
+  border-radius: 12px;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+}
+
+#keyDisplay.key-pop {
+  animation: keyBadgePop 0.2s ease;
+}
+
+.key-code {
+  margin: 16px 0 0;
+  font-size: 0.88rem;
+  color: #7dd3fc;
+  opacity: 0.85;
+}
+
+@keyframes keyBadgePop {
+  0% { transform: scale(0.9); }
+  60% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}

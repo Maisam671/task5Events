@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GetAlphaBit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- PART 1: Day / Night -->
+  <section id="part1" class="day">
+    <h1 id="modeTitle">Good Day ☀️</h1>
+    <!-- Toggle from Uiverse.io by juanpabl0svn -->
+    <label class="switch">
+      <input id="dayNightToggle" type="checkbox" checked />
+      <span class="slider"></span>
+      <span class="decoration"></span>
+    </label>
+  </section>
+
+  <!-- PART 2: Welcome message (Full-section background matching the logo) -->
+  <section id="part2" class="section-cyber-bg">
+    <button id="welcomeBtn" class="cyber-btn">Show Message</button>
+
+    <div id="welcomeBox" class="hidden">
+      <img src="Screenshot 2026-12-12 131659.png" alt="GetAlphaBit Logo" class="logo-img">
+      <h2>Welcome to GetAlphaBit</h2>
+    </div>
+  </section>
+
+<!-- PART 3: Counter -->
+  <section id="part3" class="section-counter">
+    <div class="counter-card">
+      <h2>Counter: <span id="count">0</span></h2>
+      <button id="counterBtn" class="counter-btn">Click +1</button>
+    </div>
+  </section>
+
+  <!-- Button to another page -->
+  <footer>
+    <a href="newpage1.html" class="pageBtn">New Page →</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
